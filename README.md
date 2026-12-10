@@ -17,7 +17,15 @@ Open port 3000 locally. `npm run lint`, `npm run typecheck`, and `npm run build`
 
 Edit `src/config/site.ts` for WhatsApp and social URLs. Social URLs set to `null` are hidden; add verified HTTPS URLs for Instagram, Threads, TikTok, or Facebook to show their icons in the CTA and footer. Site copy is in Bahasa Melayu.
 
-Set `NEXT_PUBLIC_SITE_URL` to the actual production origin (for example `https://your-domain.com`) in Vercel before deploying so social metadata resolves to your domain. The local fallback is a reserved example domain, not a claimed live site.
+Set `NEXT_PUBLIC_SITE_URL` in Vercel once you have a custom domain. Without it, link previews use Vercel's production URL (`VERCEL_PROJECT_PRODUCTION_URL`), falling back to `https://formatbro-landing-page.vercel.app`.
+
+## Images
+
+All images are generated from code at build time, so they stay in sync with `src/config/site.ts`:
+
+- `/opengraph-image` (also `/twitter-image`): link preview thumbnail for WhatsApp, Instagram, Threads and Facebook.
+- `/apple-icon`, `/pwa-icon/192`, `/pwa-icon/512`, `/manifest.webmanifest`: home-screen icons.
+- `/marketing/profile` (1080×1080), `/marketing/post` (1080×1350) and `/marketing/story` (1080×1920): download these for Instagram, Threads and WhatsApp status posts.
 
 ## Vercel
 

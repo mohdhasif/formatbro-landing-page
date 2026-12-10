@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { site } from "@/config/site";
 import { BrandIcon } from "@/components/brand-icons";
@@ -12,12 +13,12 @@ const links = [
 
 export function Logo() {
   return (
-    <a className="logo" href="#" aria-label="FormatBro — laman utama">
+    <Link className="logo" href="/" aria-label="FormatBro — laman utama">
       <span className="logo-mark" aria-hidden="true">
         f<span>_</span>
       </span>
       Format<span className="accent">Bro</span>
-    </a>
+    </Link>
   );
 }
 
