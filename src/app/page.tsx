@@ -163,6 +163,8 @@ const jsonLd = {
   name: site.name,
   description: site.description,
   url: site.url,
+  image: `${site.url}/opengraph-image`,
+  telephone: "+60" + site.whatsapp.split("/60").pop(),
   areaServed: "MY",
   sameAs: site.socials.flatMap((s) => (s.url ? [s.url] : [])),
 };

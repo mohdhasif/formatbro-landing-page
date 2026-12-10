@@ -3,8 +3,12 @@ export const site = {
   description:
     "Servis format Windows untuk laptop & PC — datang ke tempat anda. Format & reset Windows, install software, driver dan troubleshoot. Booking terus di WhatsApp.",
   whatsapp: "https://wa.me/601110709875",
-  // Set NEXT_PUBLIC_SITE_URL to your production origin in Vercel.
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://formatbro.example",
+  // Domain utama. Set NEXT_PUBLIC_SITE_URL di Vercel bila dah ada domain sendiri.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://formatbro-landing-page.vercel.app"),
   // Masukkan URL penuh (https://...) untuk aktifkan. Yang `null` tak dipaparkan.
   socials: [
     { name: "Instagram", url: null },

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/config/site";
 import "./globals.css";
 
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
   title,
   description: site.description,
   applicationName: site.name,
+  alternates: { canonical: "/" },
   keywords: [
     "format laptop",
     "format windows",
@@ -31,6 +33,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ms_MY",
     siteName: site.name,
+    url: "/",
   },
   twitter: {
     card: "summary_large_image",
@@ -54,6 +57,7 @@ export default function RootLayout({
           Langkau ke kandungan
         </a>
         {children}
+        <Analytics />
       </body>
     </html>
   );
